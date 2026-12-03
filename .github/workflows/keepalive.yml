@@ -7,6 +7,6 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping licence database
+      - name: Ping licence database (real write)
         run: |
-          curl -s -o /dev/null -w '%{http_code}\n' -H 'apikey: sb_publishable_5dCYCfqndKYkxw4IxxWfIQ_5j0hb_I3' 'https://thxvrlaxjmmkgqvffzol.supabase.co/rest/v1/'
+          curl -sf -X POST -H 'apikey: sb_publishable_5dCYCfqndKYkxw4IxxWfIQ_5j0hb_I3' -H 'Authorization: Bearer sb_publishable_5dCYCfqndKYkxw4IxxWfIQ_5j0hb_I3' -H 'Content-Type: application/json' -d '{}' https://thxvrlaxjmmkgqvffzol.supabase.co/rest/v1/rpc/keepalive
